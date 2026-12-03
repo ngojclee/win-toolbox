@@ -73,6 +73,14 @@ cd win-toolbox\rdp-netbird-setup
 powershell -ExecutionPolicy Bypass -File rdp-netbird-setup.ps1
 ```
 
+### Optional Parameters (Custom Defaults)
+
+Override the prompt defaults via CLI parameters or environment variables (`RDP_DEFAULT_USER`, `RDP_DEFAULT_PORT`):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File rdp-netbird-setup.ps1 -DefaultUser "my-rdp-user" -DefaultPort 33389
+```
+
 ## First Run Walkthrough
 
 The script guides you through 5 steps:

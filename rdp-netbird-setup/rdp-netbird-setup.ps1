@@ -14,6 +14,11 @@
     Yeu cau Netbird da cai dat va connected
 #>
 
+param(
+    [string]$DefaultUser = $(if ($env:RDP_DEFAULT_USER) { $env:RDP_DEFAULT_USER } else { "rdp-user" }),
+    [int]$DefaultPort = $(if ($env:RDP_DEFAULT_PORT -and ($env:RDP_DEFAULT_PORT -as [int])) { [int]$env:RDP_DEFAULT_PORT } else { 33389 })
+)
+
 # ============================================================
 # CONSTANTS
 # ============================================================
@@ -22,10 +27,10 @@ $FIREWALL_RULE_ALLOW_UDP  = "RDP - Allowed IPs Only (UDP)"
 $FIREWALL_RULE_BLOCK      = "RDP - Block All Others (TCP)"
 $FIREWALL_RULE_BLOCK_UDP  = "RDP - Block All Others (UDP)"
 $STATE_FILE           = "$env:ProgramData\rdp-netbird-setup\state.json"
-$RDP_DEFAULT_PORT     = 33389
 $RDP_PORT_MIN         = 1024
 $RDP_PORT_MAX         = 65535
-$RDP_DEFAULT_USER     = "rdp-user"
+$RDP_DEFAULT_PORT     = if ($DefaultPort -ge $RDP_PORT_MIN -and $DefaultPort -le $RDP_PORT_MAX) { $DefaultPort } else { 33389 }
+$RDP_DEFAULT_USER     = if (-not [string]::IsNullOrWhiteSpace($DefaultUser)) { $DefaultUser.Trim() } else { "rdp-user" }
 
 # ============================================================
 # HELPERS
